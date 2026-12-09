@@ -22,7 +22,7 @@ export function MobileShell({ children, nav, footer, bg = 'bg-mist' }: { childre
       <div ref={scroller} className={cn('flex-1 sm:overflow-y-auto sm:overscroll-contain no-scrollbar', (nav || footer) && 'pb-28')}>{children}</div>
       {footer && <div className="fixed bottom-0 left-0 right-0 z-30 px-5 pb-5 pt-3 bg-white border-t border-line shadow-[0_-12px_30px_-18px_rgba(31,29,43,.25)]">{footer}</div>}
       {nav && <nav className="fixed bottom-4 left-4 right-4 z-30 bg-white/95 backdrop-blur rounded-full border border-line shadow-[0_16px_40px_-16px_rgba(31,29,43,.35)] flex items-center justify-between px-2 py-2" aria-label="Navigasi utama">
-        {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn('flex items-center gap-2 h-11 rounded-full text-[13px] font-semibold transition', isActive ? 'bg-primary text-white px-4' : 'text-ink-3 px-3 hover:text-ink')}>
+        {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} aria-label={n.label} className={({ isActive }) => cn('flex items-center gap-2 h-11 rounded-full text-[13px] font-semibold transition', isActive ? 'bg-primary text-white px-4' : 'text-ink-3 px-3 hover:text-ink')}>
           {({ isActive }) => <><n.icon size={19} />{isActive && <span>{n.label}</span>}</>}
         </NavLink>)}
       </nav>}

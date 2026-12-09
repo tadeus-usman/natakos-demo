@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Bell, ChevronDown, MapPin, Search, SlidersHorizontal, Star, Wifi, Snowflake, Bath, ClipboardList } from 'lucide-react'
+import { Bell, ChevronDown, MapPin, Search, SlidersHorizontal, Star, Wifi, Snowflake, Bath } from 'lucide-react'
 import { useStore } from '../../store'
 import { MobileShell } from '../../layouts/MobileShell'
 import { BuildingArt, RoomArt } from '../../components/art'
 import { Badge, cn } from '../../components/ui'
 import { rupiah, rupiahShort } from '../../lib/format'
-import { myBookings } from './shared'
+import { PUBLIC_NAV } from './shared'
 import { useDragScroll } from '../../lib/dragScroll'
 
 export default function PublicHome() {
@@ -21,9 +21,8 @@ export default function PublicHome() {
   const types = s.roomTypes.filter(t => t.branchId === branchId)
   const avail = (typeId: string) => s.rooms.filter(r => r.typeId === typeId && r.status === 'kosong').length
   const filtered = useMemo(() => types.filter(t => !q || (t.name + ' ' + t.facilities.join(' ')).toLowerCase().includes(q.toLowerCase())), [types, q])
-  const mine = myBookings().map(id => s.bookings.find(b => b.id === id)).filter(Boolean)
 
-  return <MobileShell>
+  return <MobileShell nav={PUBLIC_NAV}>
     <div className="px-5 pt-6 flex flex-col gap-5">
       <div className="flex items-start justify-between">
         <button onClick={() => setPickBranch(v => !v)} className="text-left">
@@ -31,7 +30,6 @@ export default function PublicHome() {
           <div className="flex items-center gap-1.5 font-bold text-[16px]"><MapPin size={17} className="text-primary" />{branch.name}, {branch.area}<ChevronDown size={16} className={cn('transition', pickBranch && 'rotate-180')} /></div>
         </button>
         <div className="flex gap-2">
-          {mine.length > 0 && <Link to={`/cari/status/${mine[0]!.id}`} aria-label="Pesanan saya" className="size-11 rounded-full bg-white border border-line grid place-items-center relative"><ClipboardList size={19} /><span className="absolute top-2 right-2 size-2 rounded-full bg-primary" /></Link>}
           <span className="size-11 rounded-full bg-white border border-line grid place-items-center"><Bell size={19} /></span>
         </div>
       </div>

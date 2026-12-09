@@ -18,7 +18,7 @@ export default function BookingStatus() {
     { label: 'DP dibayar', desc: b.paidAt ? `${rupiah(b.dpAmount)} via ${b.payMethod}` : 'Menunggu pembayaran', state: b.paidAt ? 'done' : 'now' },
     { label: 'Data pendaftaran dikirim', desc: b.registration ? tglJam(b.registration.submittedAt) : 'Isi data diri dan unggah KTP', state: b.registration ? 'done' : b.paidAt ? 'now' : 'todo' },
     { label: 'Verifikasi Penjaga Kost', desc: b.status === 'disetujui' ? 'Disetujui, akun penghuni dibuat' : b.status === 'ditolak' ? `Ditolak: ${b.rejectReason}` : 'Biasanya kurang dari 1 hari kerja', state: b.status === 'disetujui' ? 'done' : b.status === 'ditolak' ? 'fail' : b.registration ? 'now' : 'todo' },
-    { label: 'Setujui kontrak & pelunasan', desc: 'Lewat aplikasi penghuni', state: b.status === 'disetujui' ? 'now' : 'todo' },
+    { label: 'Setujui kontrak & pelunasan', desc: b.status === 'disetujui' ? 'Masuk ke aplikasi penghuni dengan OTP' : 'Akun penghuni dibuat otomatis setelah disetujui', state: b.status === 'disetujui' ? 'now' : 'todo' },
   ]
   return <MobileShell>
     <TopBar title="Status pesanan" back="/cari" />

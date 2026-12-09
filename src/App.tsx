@@ -4,6 +4,7 @@ import { Toaster } from './components/ui'
 import RoleSwitcher from './components/RoleSwitcher'
 import Landing from './pages/Landing'
 import PublicHome from './pages/public/Home'
+import MyBookings from './pages/public/MyBookings'
 import RoomDetail from './pages/public/RoomDetail'
 import BookingForm from './pages/public/BookingForm'
 import BookingPay from './pages/public/BookingPay'
@@ -45,6 +46,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/cari" element={<PublicHome />} />
+      <Route path="/cari/info-booking" element={<MyBookings />} />
       <Route path="/cari/kamar/:typeId" element={<RoomDetail />} />
       <Route path="/cari/booking/:typeId" element={<BookingForm />} />
       <Route path="/cari/bayar/:bookingId" element={<BookingPay />} />
