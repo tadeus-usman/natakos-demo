@@ -106,6 +106,6 @@ export function Logo({ light, size = 36 }: { light?: boolean; size?: number }) {
     <span className="grid place-items-center rounded-[11px] bg-primary" style={{ width: size, height: size }}>
       <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10.5 12 4l9 6.5" /><path d="M5 9.5V20h14V9.5" /><path d="M10 20v-5h4v5" /></svg>
     </span>
-    <span className={`font-extrabold tracking-tight ${light ? 'text-white' : 'text-ink'}`} style={{ fontSize: size * 0.56 }}>Kostata</span>
+    <span className={`font-extrabold tracking-tight ${light ? 'text-white' : 'text-ink'}`} style={{ fontSize: size * 0.56 }}>Natakos</span>
   </span>
 }

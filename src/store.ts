@@ -55,7 +55,7 @@ const today = () => iso(new Date())
 
 const ago = (h: number) => new Date(Date.now() - h * 36e5).toISOString()
 const seedAnnouncements = (): Announcement[] => [
-  { id: 'an1', branchId: 'all', kind: 'Info', title: 'Selamat datang di aplikasi Kostata', body: 'Mulai sekarang tagihan, laporan kerusakan, dan pengumuman kost bisa dilihat langsung dari aplikasi ini.', createdAt: ago(96), by: 'Hendra Wijaya (Owner)' },
+  { id: 'an1', branchId: 'all', kind: 'Info', title: 'Selamat datang di aplikasi Natakos', body: 'Mulai sekarang tagihan, laporan kerusakan, dan pengumuman kost bisa dilihat langsung dari aplikasi ini.', createdAt: ago(96), by: 'Hendra Wijaya (Owner)' },
   { id: 'an2', branchId: 'b1', kind: 'Pemeliharaan', title: 'Air mati sementara Kamis pagi', body: 'Ada pembersihan tandon air pada Kamis pukul 09.00 sampai 11.00. Mohon tampung air secukupnya sebelum jam tersebut.', createdAt: ago(20), by: 'Penjaga Kost Melati' },
   { id: 'an3', branchId: 'b1', kind: 'Acara', title: 'Kumpul penghuni Sabtu malam', body: 'Santai bareng di dapur bersama, Sabtu pukul 19.30. Snack dan minuman disediakan pengelola.', createdAt: ago(6), by: 'Penjaga Kost Melati' },
   { id: 'an4', branchId: 'all', kind: 'Penting', title: 'Jatuh tempo pembayaran setiap tanggal 10', body: 'Mohon bayar sebelum tanggal 10 setiap bulan lewat menu Tagihan. Pembayaran bisa dengan QRIS, Virtual Account, atau e-wallet.', createdAt: ago(48), by: 'Hendra Wijaya (Owner)' },
@@ -219,7 +219,7 @@ export const useStore = create<State>()(persist((set, get) => {
     addManualJournal: j => { post(no => makeJournal(no, j.date, j.branchId, j.desc, j.source, j.lines)) },
   }
 }, {
-  name: 'kostata-demo-v1',
+  name: 'natakos-demo-v1',
   storage: createJSONStorage(() => localStorage),
   partialize: s => { const { toasts, ...rest } = s; return rest as unknown as State },
   version: 1,

@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Kostata',
-        short_name: 'Kostata',
+        name: 'Natakos',
+        short_name: 'Natakos',
         description: 'Kost management system multi-cabang',
         theme_color: '#6C5DD3',
         background_color: '#F6F5FA',

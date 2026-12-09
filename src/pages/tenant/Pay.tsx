@@ -22,7 +22,7 @@ export default function TenantPay() {
           <p className="text-[13px] text-ink-2 m-0">Pelunasan dan deposit dibayar setelah kontrak sewa Anda disetujui dengan OTP.</p>
           <Button onClick={() => nav('/penghuni/kontrak')}>Buka kontrak</Button>
         </Card>
-        : <Checkout amount={inv.total} reference={inv.number} merchant={`Kostata · ${branch.name}`} items={inv.lines}
+        : <Checkout amount={inv.total} reference={inv.number} merchant={`${branch.name}`} items={inv.lines}
           onPaid={m => {
             s.payInvoice(inv.id, m)
             s.toast({ title: 'Pembayaran diterima', body: inv.kind === 'pelunasan' ? `Selamat datang di kamar ${room.number}! Deposit tercatat ditahan.` : `${inv.number} lunas.` })

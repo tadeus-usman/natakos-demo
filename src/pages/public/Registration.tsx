@@ -58,7 +58,7 @@ export default function Registration() {
       <Card className="p-4">
         <label className="flex gap-3 items-start text-[13px] text-ink-2">
           <input id="rg-agree" type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} className="mt-0.5 size-5 accent-[#6C5DD3]" />
-          <span>Saya menyetujui pengolahan data pribadi sesuai kebijakan privasi Kostata (UU No. 27/2022).</span>
+          <span>Saya menyetujui pengolahan data pribadi sesuai kebijakan privasi Natakos (UU No. 27/2022).</span>
         </label>
         {err.agree && <div className="text-[12px] text-rose-ink mt-2">{err.agree}</div>}
       </Card>

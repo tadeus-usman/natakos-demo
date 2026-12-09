@@ -15,7 +15,7 @@ export default function BookingPay() {
     <TopBar title="Pembayaran DP" back="/cari" />
     <div className="px-5 pb-8">
       {b.status !== 'menunggu_bayar' ? <div className="text-center text-ink-2 py-10">DP untuk booking ini sudah dibayar.</div> :
-        <Checkout amount={b.dpAmount} reference={b.code} merchant={`Kostata · ${br.name}`} expiresAt={b.holdUntil}
+        <Checkout amount={b.dpAmount} reference={b.code} merchant={`${br.name}`} expiresAt={b.holdUntil}
           items={[{ desc: `DP ${t.dpPercent}% Kamar ${t.name} no. ${room.number}`, amount: b.dpAmount }]}
           onPaid={m => { s.payBooking(b.id, m); s.toast({ title: 'DP berhasil dibayar', body: `Kamar ${room.number} dipesan atas nama ${b.name}.` }); nav(`/cari/daftar/${b.id}`, { replace: true }) }} />}
     </div>

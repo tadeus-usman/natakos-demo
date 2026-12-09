@@ -7,7 +7,7 @@ import { addMonths, rupiah, tglJam, tglPanjang } from '../../lib/format'
 import { TENANT_NAV, useTenant } from './shared'
 
 const RULES = [
-  'Sewa dibayar paling lambat tanggal 10 setiap bulan melalui aplikasi Kostata.',
+  'Sewa dibayar paling lambat tanggal 10 setiap bulan melalui aplikasi Natakos.',
   'Keterlambatan lebih dari 7 hari dikenakan denda sesuai pengaturan pengelola.',
   'Deposit jaminan dikembalikan saat checkout setelah pemeriksaan kamar, dikurangi biaya kerusakan bila ada.',
   'Tamu menginap wajib dilaporkan ke Penjaga Kost.',
@@ -30,7 +30,7 @@ export default function TenantContract() {
   const sendOtp = () => {
     const c = String(Math.floor(100000 + Math.random() * 900000))
     setCode(c); setOtp(''); setErr(''); setOtpOpen(true)
-    s.toast({ title: `SMS ke ${tenant.phone}`, body: `Kode OTP Kostata: ${c}. Berlaku 5 menit. (simulasi)`, tone: 'info' })
+    s.toast({ title: `SMS ke ${tenant.phone}`, body: `Kode OTP Natakos: ${c}. Berlaku 5 menit. (simulasi)`, tone: 'info' })
     setTimeout(() => inputs.current[0]?.focus(), 50)
   }
   const verify = () => {
@@ -54,7 +54,7 @@ export default function TenantContract() {
         <div className="flex items-center justify-between gap-2"><div className="font-extrabold text-[15px] tracking-wide">SURAT PERJANJIAN SEWA</div><Badge tone={pending ? 'butter' : contract.status === 'aktif' ? 'sage' : 'gray'} dot>{pending ? 'Menunggu persetujuan' : contract.status === 'aktif' ? 'Aktif' : 'Selesai'}</Badge></div>
         <div className="text-[12px] text-ink-2 -mt-2">{contract.number}</div>
         <dl className="grid grid-cols-[110px_1fr] gap-y-2.5 text-[13.5px] m-0">
-          {[['Penyewa', tenant.name], ['Pengelola', `Kostata · ${branch.name}`], ['Kamar', `${room.number} · Tipe ${type.name}`], ['Mulai', tglPanjang(contract.start)], ['Berakhir', tglPanjang(end)], ['Durasi', `${contract.months} bulan`], ['Tarif / bulan', rupiah(contract.monthlyRent)], ['Biaya layanan', rupiah(contract.serviceFee) + ' / bulan'], ['Deposit', rupiah(contract.deposit)]].map(([k, v]) =>
+          {[['Penyewa', tenant.name], ['Pengelola', `${branch.name}`], ['Kamar', `${room.number} · Tipe ${type.name}`], ['Mulai', tglPanjang(contract.start)], ['Berakhir', tglPanjang(end)], ['Durasi', `${contract.months} bulan`], ['Tarif / bulan', rupiah(contract.monthlyRent)], ['Biaya layanan', rupiah(contract.serviceFee) + ' / bulan'], ['Deposit', rupiah(contract.deposit)]].map(([k, v]) =>
             <Fragment key={k}><dt className="text-ink-2">{k}</dt><dd className="m-0 font-semibold">{v}</dd></Fragment>)}
         </dl>
         <div className="border-t border-line pt-3">
