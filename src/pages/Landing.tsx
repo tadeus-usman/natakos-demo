@@ -11,9 +11,9 @@ export default function Landing() {
   const total = s.rooms.length, occ = s.rooms.filter(r => r.status === 'terisi').length
   return <div className="min-h-full bg-[radial-gradient(circle_at_10%_0%,#EEEBFC,transparent_40%),radial-gradient(circle_at_100%_100%,#E3F1EA,transparent_45%)]">
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12 flex flex-col gap-10">
-      <header className="flex items-center justify-between">
+      <header className="flex items-center justify-between gap-3">
         <Logo />
-        <span className="text-[12.5px] font-semibold text-ink-2 bg-white/80 border border-line rounded-full px-3 py-1.5">Prototype demo · data contoh</span>
+        <span className="shrink-0 whitespace-nowrap text-[12px] sm:text-[12.5px] font-semibold text-ink-2 bg-white/80 border border-line rounded-full px-3 py-1.5"><span className="sm:hidden">Demo · data contoh</span><span className="hidden sm:inline">Prototype demo · data contoh</span></span>
       </header>
 
       <section className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-center">
