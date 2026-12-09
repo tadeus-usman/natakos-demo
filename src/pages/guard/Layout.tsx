@@ -1,0 +1,22 @@
+import { LayoutGrid, BedDouble, UserCheck, Users, Receipt, Wrench } from 'lucide-react'
+import { useStore } from '../../store'
+import { PanelShell } from '../../layouts/PanelShell'
+import { Badge } from '../../components/ui'
+import { useGuard } from '../../lib/scope'
+
+export { useGuard } from '../../lib/scope'
+
+export default function GuardLayout() {
+  const { s, branchId, branch, me } = useGuard()
+  const pending = s.bookings.filter(b => b.branchId === branchId && b.status === 'dp_lunas' && b.registration).length
+  const open = s.tickets.filter(t => t.branchId === branchId && t.status !== 'selesai').length
+  return <PanelShell subtitle={`Penjaga Kost · ${branch.name}`} user={{ name: me.name, role: `Shift ${me.shift} · ${branch.area}` }} topRight={<Badge tone="sky">{branch.name}</Badge>}
+    nav={[
+      { to: '/penjaga', label: 'Ringkasan', icon: LayoutGrid, end: true },
+      { to: '/penjaga/kamar', label: 'Denah Kamar', short: 'Denah', icon: BedDouble },
+      { to: '/penjaga/pendaftaran', label: 'Pendaftaran', icon: UserCheck, badge: pending, more: true },
+      { to: '/penjaga/penghuni', label: 'Penghuni', icon: Users, more: true },
+      { to: '/penjaga/tagihan', label: 'Tagihan', icon: Receipt, more: true },
+      { to: '/penjaga/tiket', label: 'Tiket', icon: Wrench, badge: open },
+    ]} />
+}
