@@ -64,7 +64,7 @@ export default function RoomDetail() {
       <div><h2 className="text-[16px] font-bold m-0 mb-2">Tentang kamar</h2><p className="text-[14px] text-ink-2 m-0 leading-relaxed">{t.desc} Listrik termasuk, biaya layanan kebersihan dan keamanan {rupiah(50000)}/bulan.</p></div>
       <div className="rounded-3xl bg-primary-soft p-4 flex flex-col gap-2.5">
         <div className="font-bold text-[14px]">Rincian pembayaran awal</div>
-        {[['DP sekarang (' + t.dpPercent + '%)', dp], ['Sisa sewa bulan pertama', t.price - dp], ['Biaya layanan', 50000], ['Deposit jaminan (kembali saat keluar)', t.deposit]].map(([k, v]) => <div key={k as string} className="flex justify-between text-[13px]"><span className="text-ink-2">{k}</span><span className="font-semibold tnum">{rupiah(v as number)}</span></div>)}
+        {[['DP sekarang (' + t.dpPercent + '%)', dp], ['Sisa sewa bulan pertama', t.price - dp], ['Biaya layanan', 50000], ['Deposit jaminan (kembali saat keluar)', t.deposit]].map(([k, v]) => <div key={k as string} className="flex justify-between items-start gap-3 text-[13px]"><span className="text-ink-2 min-w-0">{k}</span><span className="font-semibold tnum shrink-0 whitespace-nowrap">{rupiah(v as number)}</span></div>)}
         <div className="text-[12px] text-ink-2 border-t border-primary/15 pt-2">Kamar langsung di-hold 24 jam setelah booking. Sisa pembayaran ditagih setelah data Anda diverifikasi.</div>
       </div>
       <div className="pb-4">
