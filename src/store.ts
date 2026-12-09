@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { buildSeed, type DemoData } from './data/seed'
-import type { Account, Booking, Contract, Invoice, Journal, PayMethod, Registration, RoomStatus, RoomType, Tax, Ticket, TicketCategory, TicketStatus, Tenant } from './data/types'
+import type { Account, Announcement, AnnouncementKind, Booking, Contract, Invoice, Journal, PayMethod, Registration, RoomStatus, RoomType, Tax, Ticket, TicketCategory, TicketStatus, Tenant } from './data/types'
 import { addDays, bulanTahun, iso, period, uid } from './lib/format'
 import { SERVICE_FEE, buildInvoiceLines, jDepositReturn, jDpPaid, jDpRefund, jInvoiceIssued, jInvoicePaid, jTicketCost, makeJournal } from './lib/ledger'
 
@@ -41,16 +41,29 @@ interface Actions {
   toggleAccount: (code: string) => void
   addAccount: (a: Account) => void
   addManualJournal: (j: Omit<Journal, 'id' | 'number'>) => void
+
+  addAnnouncement: (x: { branchId: string; title: string; body: string; kind: AnnouncementKind; by: string }) => void
+  deleteAnnouncement: (id: string) => void
+  markAnnouncementsRead: (tenantId: string, ids: string[]) => void
 }
 
-export type State = DemoData & { session: Session; toasts: Toast[] } & Actions
+type Extra = { announcements: Announcement[]; announcementRead: Record<string, string[]> }
+export type State = DemoData & Extra & { session: Session; toasts: Toast[] } & Actions
 
 const nowIso = () => new Date().toISOString()
 const today = () => iso(new Date())
 
-const fresh = (): DemoData & { session: Session; toasts: Toast[] } => {
+const ago = (h: number) => new Date(Date.now() - h * 36e5).toISOString()
+const seedAnnouncements = (): Announcement[] => [
+  { id: 'an1', branchId: 'all', kind: 'Info', title: 'Selamat datang di aplikasi Kostata', body: 'Mulai sekarang tagihan, laporan kerusakan, dan pengumuman kost bisa dilihat langsung dari aplikasi ini.', createdAt: ago(96), by: 'Hendra Wijaya (Owner)' },
+  { id: 'an2', branchId: 'b1', kind: 'Pemeliharaan', title: 'Air mati sementara Kamis pagi', body: 'Ada pembersihan tandon air pada Kamis pukul 09.00 sampai 11.00. Mohon tampung air secukupnya sebelum jam tersebut.', createdAt: ago(20), by: 'Penjaga Kost Melati' },
+  { id: 'an3', branchId: 'b1', kind: 'Acara', title: 'Kumpul penghuni Sabtu malam', body: 'Santai bareng di dapur bersama, Sabtu pukul 19.30. Snack dan minuman disediakan pengelola.', createdAt: ago(6), by: 'Penjaga Kost Melati' },
+  { id: 'an4', branchId: 'all', kind: 'Penting', title: 'Jatuh tempo pembayaran setiap tanggal 10', body: 'Mohon bayar sebelum tanggal 10 setiap bulan lewat menu Tagihan. Pembayaran bisa dengan QRIS, Virtual Account, atau e-wallet.', createdAt: ago(48), by: 'Hendra Wijaya (Owner)' },
+]
+
+const fresh = (): DemoData & Extra & { session: Session; toasts: Toast[] } => {
   const d = buildSeed(new Date())
-  return { ...d, session: { role: null, tenantId: d.demoTenantId, guardBranchId: 'b1', ownerBranch: 'all' }, toasts: [] }
+  return { ...d, announcements: seedAnnouncements(), announcementRead: {}, session: { role: null, tenantId: d.demoTenantId, guardBranchId: 'b1', ownerBranch: 'all' }, toasts: [] }
 }
 
 export const useStore = create<State>()(persist((set, get) => {
@@ -196,6 +209,13 @@ export const useStore = create<State>()(persist((set, get) => {
     upsertTax: t => set(s => ({ taxes: s.taxes.some(x => x.id === t.id) ? s.taxes.map(x => x.id === t.id ? t : x) : [...s.taxes, t] })),
     toggleAccount: code => set(s => ({ accounts: s.accounts.map(a => a.code === code ? { ...a, active: !a.active } : a) })),
     addAccount: a => set(s => ({ accounts: [...s.accounts, a].sort((x, y) => x.code.localeCompare(y.code)) })),
+    addAnnouncement: x => set(s => ({ announcements: [{ ...x, id: uid(), createdAt: nowIso() }, ...s.announcements] })),
+    deleteAnnouncement: id => set(s => ({ announcements: s.announcements.filter(a => a.id !== id) })),
+    markAnnouncementsRead: (tenantId, ids) => set(s => {
+      const cur = s.announcementRead[tenantId] ?? []
+      const add = ids.filter(i => !cur.includes(i))
+      return add.length ? { announcementRead: { ...s.announcementRead, [tenantId]: [...cur, ...add] } } : s
+    }),
     addManualJournal: j => { post(no => makeJournal(no, j.date, j.branchId, j.desc, j.source, j.lines)) },
   }
 }, {
@@ -203,6 +223,8 @@ export const useStore = create<State>()(persist((set, get) => {
   storage: createJSONStorage(() => localStorage),
   partialize: s => { const { toasts, ...rest } = s; return rest as unknown as State },
   version: 1,
+  // data lama di browser belum punya pengumuman: lengkapi dari data awal
+  merge: (saved, cur) => ({ ...cur, ...(saved as object), announcements: (saved as State).announcements ?? cur.announcements, announcementRead: (saved as State).announcementRead ?? {} }),
 }))
 
 // Selector bantu

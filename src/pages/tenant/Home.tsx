@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, ChevronRight, FileSignature, MessageCircle, Phone, Receipt, ShieldCheck, Wrench, Wallet } from 'lucide-react'
+import { Bell, ChevronRight, FileSignature, MessageCircle, Megaphone, Phone, Receipt, ShieldCheck, Wrench, Wallet } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { RoomArt } from '../../components/art'
 import { Avatar, Badge, Button, Card, TICKET_STATUS } from '../../components/ui'
@@ -8,7 +8,7 @@ import { TENANT_NAV, onDuty, useTenant, waLink } from './shared'
 
 export default function TenantHome() {
   const nav = useNavigate()
-  const { tenant, room, type, branch, contract, invoices, tickets, guards } = useTenant()
+  const { tenant, room, type, branch, contract, invoices, tickets, guards, announcements, unread } = useTenant()
   const unpaid = invoices.filter(i => i.status === 'belum_bayar').sort((a, b) => a.dueDate.localeCompare(b.dueDate))
   const next = unpaid[0]
   const overdue = next && next.dueDate < new Date().toISOString().slice(0, 10)
@@ -21,7 +21,7 @@ export default function TenantHome() {
       <div className="flex items-center gap-3">
         <Avatar name={tenant.name} size={46} />
         <div className="flex-1 min-w-0"><div className="text-[12.5px] text-ink-2">Selamat datang,</div><div className="font-bold text-[17px] truncate">Halo, {first}</div></div>
-        <button className="size-11 rounded-full bg-white border border-line grid place-items-center relative" aria-label="Notifikasi"><Bell size={19} />{unpaid.length > 0 && <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-rose-ink" />}</button>
+        <Link to="/penghuni/info" className="size-11 rounded-full bg-white border border-line grid place-items-center relative" aria-label={`Pengumuman${unread.length ? `, ${unread.length} baru` : ''}`}><Bell size={19} />{unread.length > 0 && <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-rose-ink text-white text-[11px] font-bold grid place-items-center">{unread.length}</span>}</Link>
       </div>
 
       <div className="rounded-[28px] bg-primary text-white p-5 relative overflow-hidden">
@@ -31,6 +31,12 @@ export default function TenantHome() {
         <div className="flex gap-2 mt-2"><Badge className="bg-white/15 text-white">{type.name}</Badge><Badge className="bg-white/15 text-white">Lantai {room.floor}</Badge></div>
         {contract && end && <div className="text-[12.5px] text-white/80 mt-3">Kontrak s.d. {tglPanjang(end)}</div>}
       </div>
+
+      {announcements[0] && <Link to="/penghuni/info" className="rounded-[24px] bg-white border border-line p-4 flex items-center gap-3">
+        <span className="size-11 shrink-0 rounded-2xl bg-primary-soft text-primary grid place-items-center"><Megaphone size={19} /></span>
+        <span className="flex-1 min-w-0"><span className="flex items-center gap-2 text-[12px] text-ink-2">Pengumuman{unread.length > 0 && <Badge tone="dark">{unread.length} baru</Badge>}</span><span className="block font-bold text-[14px] truncate">{announcements[0].title}</span></span>
+        <ChevronRight size={18} className="shrink-0" />
+      </Link>}
 
       {contract?.status === 'menunggu_persetujuan' && <Link to="/penghuni/kontrak" className="rounded-[24px] bg-butter p-4 flex items-center gap-3 animate-pop">
         <span className="size-11 rounded-2xl bg-white/70 grid place-items-center text-butter-ink"><FileSignature size={20} /></span>

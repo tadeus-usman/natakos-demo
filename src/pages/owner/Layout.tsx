@@ -1,4 +1,4 @@
-import { LayoutDashboard, FileBarChart, BookOpenText, ListTree, Percent, BedDouble, ShieldCheck, LayoutGrid, UserCheck, Users, Receipt, Wrench } from 'lucide-react'
+import { LayoutDashboard, FileBarChart, BookOpenText, ListTree, Percent, BedDouble, ShieldCheck, LayoutGrid, UserCheck, Users, Receipt, Wrench, Megaphone } from 'lucide-react'
 import { useStore } from '../../store'
 import { PanelShell } from '../../layouts/PanelShell'
 import { BranchFilter } from '../../lib/scope'
@@ -19,6 +19,7 @@ export default function OwnerLayout() {
       { to: '/owner/penghuni', label: 'Penghuni', icon: Users, more: true },
       { to: '/owner/tagihan', label: 'Tagihan', icon: Receipt, more: true },
       { to: '/owner/tiket', label: 'Tiket', short: 'Tiket', icon: Wrench, badge: open },
+      { to: '/owner/pengumuman', label: 'Pengumuman', icon: Megaphone, more: true },
       { section: 'Keuangan', to: '/owner/laporan', label: 'Laporan Keuangan', short: 'Laporan', icon: FileBarChart },
       { to: '/owner/jurnal', label: 'Jurnal', icon: BookOpenText, more: true },
       { to: '/owner/coa', label: 'Daftar Akun (COA)', icon: ListTree, more: true },

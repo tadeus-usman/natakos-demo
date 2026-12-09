@@ -15,6 +15,8 @@ import TenantPay from './pages/tenant/Pay'
 import TenantContract from './pages/tenant/Contract'
 import TenantReport from './pages/tenant/Report'
 import TenantProfile from './pages/tenant/Profile'
+import TenantAnnouncements from './pages/tenant/Announcements'
+import GuardAnnouncements from './pages/guard/Announcements'
 import GuardLayout from './pages/guard/Layout'
 import GuardOverview from './pages/guard/Overview'
 import GuardRooms from './pages/guard/Rooms'
@@ -55,6 +57,7 @@ export default function App() {
       <Route path="/penghuni/kontrak" element={<TenantContract />} />
       <Route path="/penghuni/lapor" element={<TenantReport />} />
       <Route path="/penghuni/profil" element={<TenantProfile />} />
+      <Route path="/penghuni/info" element={<TenantAnnouncements />} />
 
       <Route path="/penjaga" element={<GuardLayout />}>
         <Route index element={<GuardOverview />} />
@@ -63,6 +66,7 @@ export default function App() {
         <Route path="penghuni" element={<GuardTenants />} />
         <Route path="tagihan" element={<GuardBills />} />
         <Route path="tiket" element={<GuardTickets />} />
+        <Route path="pengumuman" element={<GuardAnnouncements />} />
       </Route>
 
       <Route path="/owner" element={<OwnerLayout />}>
@@ -72,6 +76,7 @@ export default function App() {
         <Route path="penghuni" element={<GuardTenants />} />
         <Route path="tagihan" element={<GuardBills />} />
         <Route path="tiket" element={<GuardTickets />} />
+        <Route path="pengumuman" element={<GuardAnnouncements />} />
         <Route path="laporan" element={<OwnerReports />} />
         <Route path="jurnal" element={<OwnerJournals />} />
         <Route path="coa" element={<OwnerCoa />} />

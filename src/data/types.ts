@@ -66,3 +66,6 @@ export interface Tax {
   kind: 'ditambahkan' | 'ditanggung'; appliesTo: ('sewa' | 'layanan')[]
   account: string; expenseAccount?: string; effectiveFrom: string; active: boolean
 }
+
+export type AnnouncementKind = 'Info' | 'Penting' | 'Pemeliharaan' | 'Acara'
+export interface Announcement { id: string; branchId: string; title: string; body: string; kind: AnnouncementKind; createdAt: string; by: string }

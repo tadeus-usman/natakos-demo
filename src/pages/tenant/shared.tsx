@@ -20,7 +20,10 @@ export function useTenant() {
   const invoices = s.invoices.filter(i => i.tenantId === tenant.id).sort((a, b) => b.issueDate.localeCompare(a.issueDate))
   const tickets = s.tickets.filter(t => t.tenantId === tenant.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const guards = s.staff.filter(g => g.branchId === tenant.branchId && g.active)
-  return { s, tenant, room, type, branch, contract, invoices, tickets, guards }
+  const announcements = s.announcements.filter(a => a.branchId === 'all' || a.branchId === tenant.branchId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const read = s.announcementRead[tenant.id] ?? []
+  const unread = announcements.filter(a => !read.includes(a.id))
+  return { s, tenant, room, type, branch, contract, invoices, tickets, guards, announcements, unread, read }
 }
 
 export function onDuty<T extends { shift: string }>(guards: T[]) {
